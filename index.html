@@ -1,0 +1,192 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Customer Journey &amp; Funnel Analysis Dashboard</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+</head>
+<body class="bg-slate-50 text-slate-900 font-sans">
+  <div class="max-w-7xl mx-auto p-6 space-y-6">
+    <!-- Header -->
+    <header class="bg-slate-900 text-white rounded-2xl p-6 shadow-md flex flex-col md:flex-row md:items-center md:justify-between gap-4">
+      <div>
+        <h1 class="text-2xl font-bold tracking-tight">Customer Journey &amp; Funnel Analysis Dashboard</h1>
+        <p class="text-slate-300 text-sm mt-1">Tracking customer behavior from Awareness (Website Visit) to Purchase — Conversion &amp; Drop-Off Analytics</p>
+      </div>
+      <div class="flex gap-2">
+        <span class="px-3 py-1 bg-indigo-500/20 border border-indigo-400/40 rounded-full text-xs font-medium text-indigo-200">Power BI Ready</span>
+        <span class="px-3 py-1 bg-emerald-500/20 border border-emerald-400/40 rounded-full text-xs font-medium text-emerald-200">₹ INR Baseline</span>
+      </div>
+    </header>
+
+    <!-- KPI Cards -->
+    <section class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-5 gap-4">
+      <div class="bg-white rounded-xl p-5 shadow-sm border border-slate-200">
+        <p class="text-xs font-semibold uppercase tracking-wider text-slate-500">Website Visits</p>
+        <p class="text-2xl font-bold text-slate-900 mt-1" id="kpi-visits">10,000</p>
+        <p class="text-xs text-slate-500 mt-1">Top of Funnel</p>
+      </div>
+      <div class="bg-white rounded-xl p-5 shadow-sm border border-slate-200">
+        <p class="text-xs font-semibold uppercase tracking-wider text-slate-500">Signups</p>
+        <p class="text-2xl font-bold text-indigo-600 mt-1" id="kpi-signups">3,000</p>
+        <p class="text-xs text-emerald-600 font-medium mt-1" id="kpi-s-rate">30.0% from visits</p>
+      </div>
+      <div class="bg-white rounded-xl p-5 shadow-sm border border-slate-200">
+        <p class="text-xs font-semibold uppercase tracking-wider text-slate-500">Purchases</p>
+        <p class="text-2xl font-bold text-emerald-600 mt-1" id="kpi-purchases">600</p>
+        <p class="text-xs text-amber-600 font-medium mt-1" id="kpi-p-rate">20.0% from signups</p>
+      </div>
+      <div class="bg-white rounded-xl p-5 shadow-sm border border-slate-200">
+        <p class="text-xs font-semibold uppercase tracking-wider text-slate-500">Overall Conversion</p>
+        <p class="text-2xl font-bold text-slate-900 mt-1" id="kpi-overall">6.0%</p>
+        <p class="text-xs text-slate-500 mt-1">Visit → Purchase</p>
+      </div>
+      <div class="bg-white rounded-xl p-5 shadow-sm border border-slate-200">
+        <p class="text-xs font-semibold uppercase tracking-wider text-slate-500">Total Revenue</p>
+        <p class="text-2xl font-bold text-slate-900 mt-1" id="kpi-revenue">₹3,00,000</p>
+        <p class="text-xs text-slate-500 mt-1" id="kpi-aov">AOV: ₹500 / customer</p>
+      </div>
+    </section>
+
+    <!-- Charts Row -->
+    <section class="grid grid-cols-1 lg:grid-cols-2 gap-6">
+      <div class="bg-white rounded-xl p-6 shadow-sm border border-slate-200">
+        <h2 class="text-base font-semibold text-slate-900 mb-4">Customer Funnel Visualization (Users by Stage)</h2>
+        <div class="space-y-4">
+          <div>
+            <div class="flex justify-between text-sm font-medium mb-1">
+              <span>1. Website Visit</span>
+              <span>10,000 (100%)</span>
+            </div>
+            <div class="w-full bg-slate-100 rounded-lg h-10 overflow-hidden">
+              <div class="bg-indigo-600 h-10 flex items-center justify-end pr-3 text-white text-xs font-semibold" style="width: 100%">10,000 Users</div>
+            </div>
+          </div>
+          <div class="text-xs text-rose-600 font-medium pl-2">↓ Drop-off: 7,000 users (70.0% did not sign up)</div>
+          <div>
+            <div class="flex justify-between text-sm font-medium mb-1">
+              <span>2. Signup</span>
+              <span>3,000 (30% of visits)</span>
+            </div>
+            <div class="w-full bg-slate-100 rounded-lg h-10 overflow-hidden">
+              <div class="bg-sky-500 h-10 flex items-center justify-end pr-3 text-white text-xs font-semibold" style="width: 30%">3,000 Users</div>
+            </div>
+          </div>
+          <div class="text-xs text-rose-600 font-medium pl-2">↓ Drop-off: 2,400 users (80.0% did not purchase — Largest % drop!)</div>
+          <div>
+            <div class="flex justify-between text-sm font-medium mb-1">
+              <span>3. Purchase</span>
+              <span>600 (20% of signups)</span>
+            </div>
+            <div class="w-full bg-slate-100 rounded-lg h-10 overflow-hidden">
+              <div class="bg-emerald-500 h-10 flex items-center px-2 text-white text-xs font-semibold" style="width: 10%">600</div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div class="bg-white rounded-xl p-6 shadow-sm border border-slate-200">
+        <h2 class="text-base font-semibold text-slate-900 mb-4">Revenue by Acquisition Channel (₹ INR)</h2>
+        <canvas id="channelChart" height="190"></canvas>
+      </div>
+    </section>
+
+    <!-- What-If Simulator -->
+    <section class="bg-white rounded-xl p-6 shadow-sm border border-slate-200">
+      <h2 class="text-base font-semibold text-slate-900 mb-1">What-If Conversion Simulator</h2>
+      <p class="text-xs text-slate-500 mb-4">Adjust stage conversion rates to model potential revenue uplift from UX &amp; retargeting improvements.</p>
+      <div class="grid grid-cols-1 md:grid-cols-3 gap-6 items-center">
+        <div>
+          <label class="text-sm font-medium text-slate-700">Visit → Signup Rate: <span id="sim-s-label" class="font-bold text-indigo-600">30%</span></label>
+          <input type="range" id="sim-s" min="10" max="60" value="30" class="w-full mt-2 accent-indigo-600" />
+        </div>
+        <div>
+          <label class="text-sm font-medium text-slate-700">Signup → Purchase Rate: <span id="sim-p-label" class="font-bold text-emerald-600">20%</span></label>
+          <input type="range" id="sim-p" min="5" max="50" value="20" class="w-full mt-2 accent-emerald-600" />
+        </div>
+        <div class="bg-slate-50 rounded-xl p-4 border border-slate-200 text-center">
+          <p class="text-xs uppercase font-semibold text-slate-500">Projected Revenue (10k visits)</p>
+          <p class="text-2xl font-bold text-slate-900 mt-1" id="sim-rev">₹3,00,000</p>
+          <p class="text-xs font-medium mt-1" id="sim-diff">Baseline</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- DAX Formulas & Insights -->
+    <section class="grid grid-cols-1 lg:grid-cols-2 gap-6">
+      <div class="bg-white rounded-xl p-6 shadow-sm border border-slate-200">
+        <h2 class="text-base font-semibold text-slate-900 mb-3">Power BI DAX &amp; Excel Formulas</h2>
+        <pre class="bg-slate-900 text-slate-100 p-4 rounded-lg text-xs overflow-x-auto leading-relaxed"><code>-- Visit to Signup Conversion Rate (DAX)
+Signup Conversion % = DIVIDE([Total Signups], [Total Visits], 0)
+
+-- Signup to Purchase Conversion Rate (DAX)
+Purchase Conversion % = DIVIDE([Total Purchases], [Total Signups], 0)
+
+-- Revenue per Customer / AOV (DAX)
+Revenue per Customer = DIVIDE([Total Revenue], [Total Purchases], 0)
+
+-- Overall Funnel Drop-off % (DAX)
+Funnel Drop-off % = 1 - DIVIDE([Total Purchases], [Total Visits], 0)</code></pre>
+      </div>
+      <div class="bg-white rounded-xl p-6 shadow-sm border border-slate-200 space-y-3">
+        <h2 class="text-base font-semibold text-slate-900">Actionable Insights &amp; Strategy</h2>
+        <ul class="text-sm text-slate-700 space-y-2 list-disc pl-5">
+          <li><strong>Biggest relative drop-off:</strong> 80% of signed-up users (2,400 of 3,000) do not complete a purchase. Prioritize checkout UX simplification and abandoned-cart retargeting.</li>
+          <li><strong>Volume drop-off:</strong> 70% of website visitors leave before signing up. Test clearer value propositions, social proof, and faster landing-page load times.</li>
+          <li><strong>Channel optimization:</strong> Organic Search delivers the strongest revenue contribution (₹1,45,000); Paid Ads has lower signup efficiency (26%) and warrants audience tightening.</li>
+          <li><strong>Impact potential:</strong> Lifting Signup → Purchase from 20% to 25% adds 150 orders and ₹75,000 in incremental revenue without extra ad spend.</li>
+        </ul>
+      </div>
+    </section>
+  </div>
+
+  <script>
+    const ctx = document.getElementById('channelChart').getContext('2d');
+    new Chart(ctx, {
+      type: 'bar',
+      data: {
+        labels: ['Organic Search', 'Paid Ads', 'Social Media', 'Email / Direct'],
+        datasets: [{
+          label: 'Revenue (₹)',
+          data: [145000, 82500, 37500, 35000],
+          backgroundColor: ['#4f46e5', '#0ea5e9', '#8b5cf6', '#10b981'],
+          borderRadius: 6
+        }]
+      },
+      options: {
+        responsive: true,
+        plugins: { legend: { display: false } },
+        scales: { y: { beginAtZero: true } }
+      }
+    });
+
+    const simS = document.getElementById('sim-s');
+    const simP = document.getElementById('sim-p');
+    function updateSim() {
+      const sr = Number(simS.value) / 100;
+      const pr = Number(simP.value) / 100;
+      const purchases = Math.round(10000 * sr * pr);
+      const rev = purchases * 500;
+      const diff = rev - 300000;
+      document.getElementById('sim-s-label').textContent = simS.value + '%';
+      document.getElementById('sim-p-label').textContent = simP.value + '%';
+      document.getElementById('sim-rev').textContent = '₹' + rev.toLocaleString('en-IN');
+      const diffEl = document.getElementById('sim-diff');
+      if (diff === 0) {
+        diffEl.textContent = 'Baseline (' + purchases + ' purchases)';
+        diffEl.className = 'text-xs font-medium mt-1 text-slate-500';
+      } else if (diff > 0) {
+        diffEl.textContent = '+₹' + diff.toLocaleString('en-IN') + ' vs baseline (' + purchases + ' purchases)';
+        diffEl.className = 'text-xs font-medium mt-1 text-emerald-600';
+      } else {
+        diffEl.textContent = '-₹' + Math.abs(diff).toLocaleString('en-IN') + ' vs baseline (' + purchases + ' purchases)';
+        diffEl.className = 'text-xs font-medium mt-1 text-rose-600';
+      }
+    }
+    simS.addEventListener('input', updateSim);
+    simP.addEventListener('input', updateSim);
+  </script>
+</body>
+</html>
